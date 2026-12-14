@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "MD to 掘金",
+  "description": "在 Chrome 侧边栏编辑、预览 Markdown 并写入掘金草稿箱",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "scripting",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://juejin.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开 MD to 掘金"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
