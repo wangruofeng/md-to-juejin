@@ -12,16 +12,16 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/wangruofeng/md-to-juejin/releases/download/v0.0.1/md-to-juejin-v0.0.1.zip">下载 ZIP（v0.0.1）</a></strong> · <a href="#安装">安装</a> · <a href="#预览">预览</a> · <a href="#使用">使用</a> · <a href="#开发">开发</a>
+  <strong><a href="https://github.com/wangruofeng/md-to-juejin/releases/latest/download/md-to-juejin.zip">下载最新版 ZIP</a></strong> · <a href="#安装">安装</a> · <a href="#预览">预览</a> · <a href="#使用">使用</a> · <a href="#开发">开发</a>
 </p>
 
 ## 安装
 
-1. 使用 Chrome 116+，[下载扩展 ZIP（v0.0.1）](https://github.com/wangruofeng/md-to-juejin/releases/download/v0.0.1/md-to-juejin-v0.0.1.zip)并解压。
+1. 使用 Chrome 116+，[下载最新版扩展 ZIP](https://github.com/wangruofeng/md-to-juejin/releases/latest/download/md-to-juejin.zip)并解压。
 2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」。
 3. 选择解压后包含 `manifest.json` 的文件夹，再点击工具栏里的扩展图标打开侧栏。
 
-也可以使用 Node.js 22.12+ 从源码构建。在项目目录运行 `npm ci` 和 `npm run build`，再加载生成的 `dist` 目录。
+也可以使用 Node.js 24 LTS 从源码构建。在项目目录运行 `npm ci` 和 `npm run build`，再加载生成的 `dist` 目录。
 
 ## 预览
 
@@ -60,5 +60,7 @@ npm run test:e2e         # 在独立 Chromium 中测试扩展和模拟编辑器
 扩展依赖掘金网页版的编辑器和草稿接口，无独立后端。浏览器测试使用模拟编辑器。
 
 发布版本由 [package.json](package.json) 管理，构建号记录在 [build-info.json](build-info.json)。成功构建有变动的源码或资源时，构建号自动递增。项目规则见 [AGENTS.md](AGENTS.md)。
+
+发布时先更新版本并运行 `npm run check`，提交版本文件和构建号，再将与 `package.json` 版本一致的 `vX.Y.Z` tag 推送到 GitHub。工作流通过单元和浏览器测试后，将 `md-to-juejin.zip` 发布到对应的 GitHub Release。
 
 项目界面以 MD to X 为基础，采用 [MIT 许可证](LICENSE)。

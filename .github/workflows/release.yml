@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Verify release version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Test and build
+        run: |
+          npm run check
+          git diff --exit-code -- build-info.json
+
+      - name: Test in Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Package extension ZIP
+        run: |
+          mkdir -p artifacts
+          cd dist
+          zip -qr ../artifacts/md-to-juejin.zip .
+          unzip -tq ../artifacts/md-to-juejin.zip
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/md-to-juejin.zip \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "MD to 掘金 $GITHUB_REF_NAME"
