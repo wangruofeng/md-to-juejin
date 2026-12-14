@@ -12,19 +12,16 @@
 </p>
 
 <p align="center">
-  <a href="#安装">安装</a> · <a href="#预览">预览</a> · <a href="#使用">使用</a> · <a href="#开发">开发</a>
+  <strong><a href="https://github.com/wangruofeng/md-to-juejin/releases/download/v0.0.1/md-to-juejin-v0.0.1.zip">下载 ZIP（v0.0.1）</a></strong> · <a href="#安装">安装</a> · <a href="#预览">预览</a> · <a href="#使用">使用</a> · <a href="#开发">开发</a>
 </p>
 
 ## 安装
 
-准备 Chrome 116+ 和 Node.js 22.12+。下载仓库源码后，在项目目录执行：
+1. 使用 Chrome 116+，[下载扩展 ZIP（v0.0.1）](https://github.com/wangruofeng/md-to-juejin/releases/download/v0.0.1/md-to-juejin-v0.0.1.zip)并解压。
+2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」。
+3. 选择解压后包含 `manifest.json` 的文件夹，再点击工具栏里的扩展图标打开侧栏。
 
-```bash
-npm ci
-npm run build
-```
-
-打开 Chrome 的扩展管理页（`chrome://extensions`），开启「开发者模式」，点击「加载已解压的扩展程序」，选择生成的 `dist` 目录。点击工具栏里的扩展图标即可打开侧栏。
+也可以使用 Node.js 22.12+ 从源码构建。在项目目录运行 `npm ci` 和 `npm run build`，再加载生成的 `dist` 目录。
 
 ## 预览
 
